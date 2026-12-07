@@ -1,0 +1,4 @@
+# dsh-usage 服务端插件：注册 /api/usage/health 与 /api/usage/stats 路由
+- insert:
+    - id: dsh-usage
+      name: dsh-usage

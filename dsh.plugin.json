@@ -1,0 +1,12 @@
+{
+  "name": "dsh-usage",
+  "description": "用量 Usage：DeepSeek 余额与 token 用量侧边栏卡片",
+  "version": "0.4.8",
+  "entry": {
+    "name": "dsh-usage",
+    "inject": []
+  },
+  "client": {
+    "platform": "web"
+  }
+}

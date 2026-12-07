@@ -1,0 +1,17 @@
+node_modules/
+.pnpm-store/
+.cache/
+coverage/
+dist/
+tmp/
+.tmp*/
+.tmp-*
+*.tgz
+*.log
+*.tmp
+*.bak
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
