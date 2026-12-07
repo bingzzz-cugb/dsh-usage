@@ -72,10 +72,12 @@ function newHome() {
   return home
 }
 
-/** Invoke the plugin's real stats handler with HOME pointed at `home`. */
+/** Invoke the plugin's real stats handler with HOME / USERPROFILE pointed at `home`. */
 async function statsFor(home) {
-  const previous = process.env.USERPROFILE
+  const prevUserProfile = process.env.USERPROFILE
+  const prevHome = process.env.HOME
   process.env.USERPROFILE = home
+  process.env.HOME = home
   try {
     const routes = []
     plugin.apply({ webServer: { register: (route) => routes.push(route) }, logger: { warn() {} } })
@@ -86,7 +88,10 @@ async function statsFor(home) {
     assert.equal(res.status, 200)
     return JSON.parse(res.payload)
   } finally {
-    process.env.USERPROFILE = previous
+    if (prevUserProfile === undefined) delete process.env.USERPROFILE
+    else process.env.USERPROFILE = prevUserProfile
+    if (prevHome === undefined) delete process.env.HOME
+    else process.env.HOME = prevHome
   }
 }
 
